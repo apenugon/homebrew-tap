@@ -1,30 +1,37 @@
 class Maraca < Formula
-  desc "Cargo-like package manager, zero-Bazel build/prove driver, and MCP server for Rattle"
+  desc "Formally verified package manager and build system for the Rattle language"
   homepage "https://maraca.dev"
-  version "0.1.0"
+  version "0.1.1"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/apenugon/maraca/releases/download/v0.1.0/maraca-aarch64-darwin"
-      sha256 "36f5676076a8c9ce78aefb203b4e4b9c1a23b5024ffcf3db3d6c887398d86f10"
+      url "https://github.com/apenugon/maraca/releases/download/v0.1.1/maraca-aarch64-darwin"
+      sha256 "1002cbe93b6bfc70b89f6db450c4c1892235d02ad1486a7deb516f43696f5d69"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/apenugon/maraca/releases/download/v0.1.0/maraca-x86_64-linux"
-      sha256 "38a11b7f7fd15778858eaad3d5878c6c07ba266645d2a5474778ab86dcd5f463"
+      url "https://github.com/apenugon/maraca/releases/download/v0.1.1/maraca-x86_64-linux"
+      sha256 "cb047ba54619956548c0a4bc79c98fadad740a460f563cfbe1ceba63b8040b40"
     end
   end
 
   def install
-    bin_name = OS.mac? ? "maraca-aarch64-darwin" : "maraca-x86_64-linux"
-    bin.install bin_name => "maraca"
+    bin.install Dir["maraca-*"].first => "maraca"
+  end
+
+  def caveats
+    <<~EOS
+      Install the Stage-5 Rattle + AnTT toolchain with:
+        maraca toolchain install 0.1.0
+
+      (Unofficial community project — not affiliated with Anthropic.)
+    EOS
   end
 
   test do
-    assert_match "maraca", shell_output("#{bin}/maraca --version")
-    assert_match "verify-log", shell_output("#{bin}/maraca --help")
+    assert_match "0.1.1", shell_output("#{bin}/maraca --version")
   end
 end
