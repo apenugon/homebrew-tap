@@ -1,20 +1,20 @@
 class Maraca < Formula
   desc "Formally verified package manager and build system for the Rattle language"
   homepage "https://maraca.dev"
-  version "0.1.1"
+  version "0.1.2"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/apenugon/maraca/releases/download/v0.1.1/maraca-aarch64-darwin"
-      sha256 "1002cbe93b6bfc70b89f6db450c4c1892235d02ad1486a7deb516f43696f5d69"
+      url "https://github.com/apenugon/maraca/releases/download/v0.1.2/maraca-aarch64-darwin"
+      sha256 "7dc8d384bef4b9b5d51ffd602c6944f2c7c78693ee8eb10092f353f9939b1287"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/apenugon/maraca/releases/download/v0.1.1/maraca-x86_64-linux"
-      sha256 "cb047ba54619956548c0a4bc79c98fadad740a460f563cfbe1ceba63b8040b40"
+      url "https://github.com/apenugon/maraca/releases/download/v0.1.2/maraca-x86_64-linux"
+      sha256 "558bbd5eaac867f3865a6d134819432955c7b1cfbd23199b00245ea5214e21a6"
     end
   end
 
@@ -32,6 +32,6 @@ class Maraca < Formula
   end
 
   test do
-    assert_match "0.1.1", shell_output("#{bin}/maraca --version")
+    assert_match "0.1.2", shell_output("#{bin}/maraca --version")
   end
 end
