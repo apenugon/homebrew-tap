@@ -1,20 +1,20 @@
 class Maraca < Formula
   desc "Formally verified package manager and build system for the Rattle language"
   homepage "https://maraca.dev"
-  version "0.1.10"
+  version "0.1.11"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/apenugon/maraca/releases/download/v0.1.10/maraca-aarch64-darwin"
-      sha256 "aaf1f6028519eabc3399cdbf9cd7e3eae4a0fbbf088a77192a71ab3d279e016d"
+      url "https://github.com/apenugon/maraca/releases/download/v0.1.11/maraca-aarch64-darwin"
+      sha256 "18179b972bdbea0d4122ae078ccbe033bdf19b233e041320df3430487c0a477b"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/apenugon/maraca/releases/download/v0.1.10/maraca-x86_64-linux"
-      sha256 "8a459b3835f10625b9c492332eb07eba49adb4ac59846c4131753d2ebcf13934"
+      url "https://github.com/apenugon/maraca/releases/download/v0.1.11/maraca-x86_64-linux"
+      sha256 "9bd4c29ce0cb430a6912a18909e7e11646974535f2b0a86b2b0fb4249926a0aa"
     end
   end
 
@@ -24,14 +24,14 @@ class Maraca < Formula
 
   def caveats
     <<~EOS
-      Install the Stage-5 Rattle + AnTT toolchain with:
-        maraca toolchain install 0.1.0
+      Install the latest Rattle + AnTT toolchain with:
+        maraca toolchain install latest
 
       (Unofficial community project — not affiliated with Anthropic.)
     EOS
   end
 
   test do
-    assert_match "0.1.3", shell_output("#{bin}/maraca --version")
+    assert_match "0.1.11", shell_output("#{bin}/maraca --version")
   end
 end
