@@ -32,6 +32,6 @@ class Maraca < Formula
   end
 
   test do
-    assert_match "0.1.11", shell_output("#{bin}/maraca --version")
+    assert_match "0.1.12", shell_output("#{bin}/maraca --version")
   end
 end
