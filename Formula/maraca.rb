@@ -1,20 +1,20 @@
 class Maraca < Formula
   desc "Formally verified package manager and build system for the Rattle language"
   homepage "https://maraca.dev"
-  version "0.1.27"
+  version "0.1.28"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/apenugon/maraca/releases/download/v0.1.27/maraca-aarch64-darwin"
-      sha256 "d61fe73cccee039f81fb33c146030e42d8e9b1a15df35cd0ed647b3d18019aab"
+      url "https://github.com/apenugon/maraca/releases/download/v0.1.28/maraca-aarch64-darwin"
+      sha256 "3b2c5d2bfadab03d1336b2cdcd5a2bf3cffc1bb719665afc26d23ea91e92a4e1"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/apenugon/maraca/releases/download/v0.1.27/maraca-x86_64-linux"
-      sha256 "44203fcf19d10cd11c2967c81a52c5641f89a8911db8b9d9a5566cdfdbff796f"
+      url "https://github.com/apenugon/maraca/releases/download/v0.1.28/maraca-x86_64-linux"
+      sha256 "441f071cc47ac79556e6a510e4167756f31a129e7e9cc976e4869b369e78f716"
     end
   end
 
